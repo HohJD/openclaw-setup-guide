@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenClaw Setup Guide — macOS &amp; Windows</title>
+  <meta name="description" content="An interactive, step-by-step guide to installing OpenClaw — your personal AI assistant — on macOS and Windows." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-emoji">🦞</span>
+        <span class="brand-name">OpenClaw<span class="brand-accent"> Setup</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#prereqs">Prerequisites</a>
+        <a href="#guide">Install Guide</a>
+        <a href="#verify">Verify</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a class="nav-github" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="nav-progress"><div class="nav-progress-bar" id="navProgressBar"></div></div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <div class="hero-badge" id="osDetectBadge">Detecting your OS…</div>
+    <h1>Set up <span class="grad">OpenClaw</span><br />in about 5 minutes.</h1>
+    <p class="hero-sub">
+      OpenClaw is your open-source personal AI assistant. This interactive guide walks you
+      through installing it on <strong>macOS</strong> or <strong>Windows</strong> — check off
+      each step as you go, and copy every command with one click.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" data-scroll="#guide" data-os="mac" id="heroMacBtn"> Set up on macOS</button>
+      <button class="btn btn-secondary" data-scroll="#guide" data-os="win" id="heroWinBtn">⊞ Set up on Windows</button>
+    </div>
+    <div class="hero-terminal" aria-hidden="true">
+      <div class="term-header">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="term-title">terminal</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line"><span class="prompt">$</span> <span id="typewriter"></span><span class="cursor">▋</span></div>
+        <div class="term-line term-output" id="termOutput"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ PROGRESS ============ -->
+    <section class="progress-section" id="progressSection">
+      <div class="progress-card">
+        <div class="progress-info">
+          <h3 id="progressLabel">Your progress</h3>
+          <p id="progressDetail">0 of 0 steps completed</p>
+        </div>
+        <div class="progress-ring-wrap">
+          <svg class="progress-ring" width="72" height="72" viewBox="0 0 72 72">
+            <circle class="ring-bg" cx="36" cy="36" r="30" />
+            <circle class="ring-fill" id="ringFill" cx="36" cy="36" r="30" />
+          </svg>
+          <span class="ring-pct" id="ringPct">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PREREQS ============ -->
+    <section class="section" id="prereqs">
+      <div class="section-head">
+        <span class="section-kicker">Before you start</span>
+        <h2>What you'll need</h2>
+      </div>
+      <div class="prereq-grid">
+        <div class="prereq-card">
+          <div class="prereq-icon">🟢</div>
+          <h3>Node.js (auto-installed)</h3>
+          <p>OpenClaw needs Node <code>22.22.3+</code>, <code>24.15+</code>, or <code>25.9+</code> (Node 26 recommended). Don't have it? No problem — the installer script provisions it automatically.</p>
+          <div class="mini-code" data-copy="node --version">
+            <code>node --version</code><button class="copy-btn" aria-label="Copy">⧉</button>
+          </div>
+        </div>
+        <div class="prereq-card">
+          <div class="prereq-icon">🔑</div>
+          <h3>An AI provider</h3>
+          <p>An API key or sign-in from a model provider — Anthropic, OpenAI, Google, xAI, OpenRouter, or even local models via Ollama / LM Studio. Onboarding will detect what you have and prompt you.</p>
+        </div>
+        <div class="prereq-card">
+          <div class="prereq-icon">💻</div>
+          <h3>A supported OS</h3>
+          <p><strong>macOS</strong>, <strong>Windows 10 20H2+ / 11</strong> (native, Windows Hub, or WSL2), or Linux. This guide covers the Mac and Windows paths.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GUIDE ============ -->
+    <section class="section" id="guide">
+      <div class="section-head">
+        <span class="section-kicker">Step by step</span>
+        <h2>Install Guide</h2>
+        <p class="section-sub">Pick your operating system. Your progress is saved automatically in this browser.</p>
+      </div>
+
+      <!-- OS switcher -->
+      <div class="os-switch" role="tablist" aria-label="Operating system">
+        <button class="os-tab active" id="tab-mac" role="tab" aria-selected="true" aria-controls="panel-mac" data-os="mac">
+          <span class="os-tab-icon"></span> macOS
+        </button>
+        <button class="os-tab" id="tab-win" role="tab" aria-selected="false" aria-controls="panel-win" data-os="win">
+          <span class="os-tab-icon">⊞</span> Windows
+        </button>
+        <span class="os-tab-slider" id="osTabSlider"></span>
+      </div>
+
+      <!-- ======== macOS PANEL ======== -->
+      <div class="os-panel active" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac">
+        <ol class="steps" data-track="mac">
+
+          <li class="step" data-step="mac-1">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 1</span><h3>Open Terminal</h3></div>
+              <p>Press <kbd>⌘</kbd> + <kbd>Space</kbd>, type <strong>Terminal</strong>, and hit <kbd>Return</kbd>. Everything in this guide happens right here.</p>
+            </div>
+          </li>
+
+          <li class="step" data-step="mac-2">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 2</span><h3>Run the installer</h3></div>
+              <p>One command installs everything. It detects macOS, installs Node if it's missing, installs OpenClaw, and launches onboarding.</p>
+              <div class="code-block" data-copy="curl -fsSL https://openclaw.ai/install.sh | bash">
+                <div class="code-lang">bash</div>
+                <pre><code><span class="c-cmd">curl</span> -fsSL https://openclaw.ai/install.sh <span class="c-op">|</span> <span class="c-cmd">bash</span></code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+              <details class="alt-method">
+                <summary>Already manage Node yourself? Use npm instead</summary>
+                <div class="code-block" data-copy="npm install -g openclaw@latest">
+                  <div class="code-lang">bash</div>
+                  <pre><code><span class="c-cmd">npm</span> install -g openclaw@latest</code></pre>
+                  <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+                </div>
+              </details>
+            </div>
+          </li>
+
+          <li class="step" data-step="mac-3">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 3</span><h3>Run the onboarding wizard</h3></div>
+              <p>The wizard walks you through choosing a model provider, setting your API key, and configuring the Gateway. The <code>--install-daemon</code> flag sets up a LaunchAgent so OpenClaw starts automatically.</p>
+              <div class="code-block" data-copy="openclaw onboard --install-daemon">
+                <div class="code-lang">bash</div>
+                <pre><code><span class="c-cmd">openclaw</span> onboard --install-daemon</code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+              <div class="tip">💡 QuickStart takes just a few minutes. You can skip optional steps (channels, skills, plugins) and come back later with <code>openclaw configure</code>.</div>
+            </div>
+          </li>
+
+          <li class="step" data-step="mac-4">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 4</span><h3>Verify the Gateway is running</h3></div>
+              <p>The Gateway is OpenClaw's engine. You should see it listening on port <code>18789</code>.</p>
+              <div class="code-block" data-copy="openclaw gateway status">
+                <div class="code-lang">bash</div>
+                <pre><code><span class="c-cmd">openclaw</span> gateway status</code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+            </div>
+          </li>
+
+          <li class="step" data-step="mac-5">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 5</span><h3>Open the dashboard &amp; say hello</h3></div>
+              <p>This opens the Control UI in your browser. Type a message in the chat — if you get an AI reply, you're all set! 🎉</p>
+              <div class="code-block" data-copy="openclaw dashboard">
+                <div class="code-lang">bash</div>
+                <pre><code><span class="c-cmd">openclaw</span> dashboard</code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+              <div class="tip">📱 Want to chat from your phone? The fastest channel to set up is Telegram — just a bot token. See <a href="https://docs.openclaw.ai/channels" target="_blank" rel="noopener">Channels</a> for all options.</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- ======== WINDOWS PANEL ======== -->
+      <div class="os-panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win">
+
+        <div class="method-picker">
+          <p class="method-label">Windows has three supported paths — pick one:</p>
+          <div class="method-cards" role="tablist" aria-label="Windows install method">
+            <button class="method-card active" data-method="hub" role="tab" aria-selected="true">
+              <span class="method-emoji">🖥️</span>
+              <strong>Windows Hub</strong>
+              <span class="method-desc">Native desktop app. Easiest — recommended.</span>
+              <span class="method-badge">Recommended</span>
+            </button>
+            <button class="method-card" data-method="ps" role="tab" aria-selected="false">
+              <span class="method-emoji">⌨️</span>
+              <strong>PowerShell CLI</strong>
+              <span class="method-desc">Direct CLI &amp; Gateway install via PowerShell.</span>
+            </button>
+            <button class="method-card" data-method="wsl" role="tab" aria-selected="false">
+              <span class="method-emoji">🐧</span>
+              <strong>WSL2</strong>
+              <span class="method-desc">Most Linux-compatible Gateway runtime.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Windows Hub method -->
+        <ol class="steps win-method active" data-track="win-hub" data-method-panel="hub">
+          <li class="step" data-step="hub-1">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 1</span><h3>Download Windows Hub</h3></div>
+              <p>Windows Hub is the native companion app for Windows 10 20H2+ and Windows 11. It installs <strong>without administrator privileges</strong> and ships signed installers.</p>
+              <div class="dl-buttons">
+                <a class="btn btn-primary" href="https://github.com/openclaw/openclaw-windows-node/releases/latest/download/OpenClawCompanion-Setup-x64.exe" target="_blank" rel="noopener">⬇ Download for x64</a>
+                <a class="btn btn-secondary" href="https://github.com/openclaw/openclaw-windows-node/releases/latest/download/OpenClawCompanion-Setup-arm64.exe" target="_blank" rel="noopener">⬇ Download for ARM64</a>
+              </div>
+              <div class="tip">🤔 Not sure which one? Press <kbd>Win</kbd> + <kbd>I</kbd> → System → About → look at "System type". Most PCs are x64.</div>
+            </div>
+          </li>
+          <li class="step" data-step="hub-2">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 2</span><h3>Run the installer</h3></div>
+              <p>Double-click the downloaded <code>OpenClawCompanion-Setup</code> file. No admin rights needed. The installer adds Start-menu shortcuts for Gateway Setup, Chat, Settings, and updates.</p>
+            </div>
+          </li>
+          <li class="step" data-step="hub-3">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 3</span><h3>Launch &amp; set up locally</h3></div>
+              <p>Open <strong>OpenClaw Companion</strong> from the Start menu or system tray. On first launch, setup opens automatically — choose <strong>“Set up locally”</strong>, the fastest path. It provisions a local Gateway owned by the app.</p>
+            </div>
+          </li>
+          <li class="step" data-step="hub-4">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 4</span><h3>Connect your AI &amp; chat</h3></div>
+              <p>Follow the in-app setup to connect your model provider, then open <strong>Chat</strong> from the tray. Send a message — if you get a reply, you're done! 🎉</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- PowerShell method -->
+        <ol class="steps win-method" data-track="win-ps" data-method-panel="ps">
+          <li class="step" data-step="ps-1">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 1</span><h3>Open PowerShell</h3></div>
+              <p>Press <kbd>Win</kbd> + <kbd>X</kbd> and choose <strong>Terminal</strong> (or search for <strong>PowerShell</strong> in the Start menu). No admin needed.</p>
+            </div>
+          </li>
+          <li class="step" data-step="ps-2">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 2</span><h3>Run the installer</h3></div>
+              <p>This detects Windows, installs Node if needed, installs OpenClaw, and launches onboarding.</p>
+              <div class="code-block" data-copy="iwr -useb https://openclaw.ai/install.ps1 | iex">
+                <div class="code-lang">powershell</div>
+                <pre><code><span class="c-cmd">iwr</span> -useb https://openclaw.ai/install.ps1 <span class="c-op">|</span> <span class="c-cmd">iex</span></code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+              <details class="alt-method">
+                <summary>Already manage Node yourself? Use npm instead</summary>
+                <div class="code-block" data-copy="npm install -g openclaw@latest">
+                  <div class="code-lang">powershell</div>
+                  <pre><code><span class="c-cmd">npm</span> install -g openclaw@latest</code></pre>
+                  <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="step" data-step="ps-3">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 3</span><h3>Run the onboarding wizard</h3></div>
+              <p>Choose your model provider, set your API key, and configure the Gateway. On native Windows, the daemon installs as a Scheduled Task.</p>
+              <div class="code-block" data-copy="openclaw onboard --install-daemon">
+                <div class="code-lang">powershell</div>
+                <pre><code><span class="c-cmd">openclaw</span> onboard --install-daemon</code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+            </div>
+          </li>
+          <li class="step" data-step="ps-4">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 4</span><h3>Verify &amp; open the dashboard</h3></div>
+              <p>Check the Gateway is listening on port <code>18789</code>, then open the Control UI and send a message.</p>
+              <div class="code-block" data-copy="openclaw gateway status">
+                <div class="code-lang">powershell</div>
+                <pre><code><span class="c-cmd">openclaw</span> gateway status</code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+              <div class="code-block" data-copy="openclaw dashboard">
+                <div class="code-lang">powershell</div>
+                <pre><code><span class="c-cmd">openclaw</span> dashboard</code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <!-- WSL2 method -->
+        <ol class="steps win-method" data-track="win-wsl" data-method-panel="wsl">
+          <li class="step" data-step="wsl-1">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 1</span><h3>Install WSL2</h3></div>
+              <p>Open PowerShell <strong>as Administrator</strong> (<kbd>Win</kbd> + <kbd>X</kbd> → Terminal (Admin)) and run:</p>
+              <div class="code-block" data-copy="wsl --install">
+                <div class="code-lang">powershell</div>
+                <pre><code><span class="c-cmd">wsl</span> --install</code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+              <p>Restart your PC when prompted, then create your Linux username and password.</p>
+            </div>
+          </li>
+          <li class="step" data-step="wsl-2">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 2</span><h3>Run the installer inside WSL</h3></div>
+              <p>Open your WSL terminal (search "Ubuntu" in the Start menu) and run the same installer that Linux and macOS use:</p>
+              <div class="code-block" data-copy="curl -fsSL https://openclaw.ai/install.sh | bash">
+                <div class="code-lang">bash</div>
+                <pre><code><span class="c-cmd">curl</span> -fsSL https://openclaw.ai/install.sh <span class="c-op">|</span> <span class="c-cmd">bash</span></code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+            </div>
+          </li>
+          <li class="step" data-step="wsl-3">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 3</span><h3>Run the onboarding wizard</h3></div>
+              <p>In WSL2 the daemon installs as a systemd user service, so OpenClaw starts automatically.</p>
+              <div class="code-block" data-copy="openclaw onboard --install-daemon">
+                <div class="code-lang">bash</div>
+                <pre><code><span class="c-cmd">openclaw</span> onboard --install-daemon</code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+            </div>
+          </li>
+          <li class="step" data-step="wsl-4">
+            <div class="step-rail"><button class="step-check" aria-label="Mark step complete"></button><span class="step-line"></span></div>
+            <div class="step-body">
+              <div class="step-head"><span class="step-num">Step 4</span><h3>Verify &amp; open the dashboard</h3></div>
+              <p>Check the Gateway (port <code>18789</code>), open the Control UI in your Windows browser, and send a message. 🎉</p>
+              <div class="code-block" data-copy="openclaw gateway status">
+                <div class="code-lang">bash</div>
+                <pre><code><span class="c-cmd">openclaw</span> gateway status</code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+              <div class="code-block" data-copy="openclaw dashboard">
+                <div class="code-lang">bash</div>
+                <pre><code><span class="c-cmd">openclaw</span> dashboard</code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ VERIFY ============ -->
+    <section class="section" id="verify">
+      <div class="section-head">
+        <span class="section-kicker">Health check</span>
+        <h2>Verify your install</h2>
+        <p class="section-sub">Three quick commands to confirm everything is healthy — on any platform.</p>
+      </div>
+      <div class="verify-grid">
+        <div class="verify-card">
+          <div class="mini-code" data-copy="openclaw --version">
+            <code>openclaw --version</code><button class="copy-btn" aria-label="Copy">⧉</button>
+          </div>
+          <p>Confirms the CLI is installed and on your PATH.</p>
+        </div>
+        <div class="verify-card">
+          <div class="mini-code" data-copy="openclaw doctor">
+            <code>openclaw doctor</code><button class="copy-btn" aria-label="Copy">⧉</button>
+          </div>
+          <p>Scans for config issues and tells you how to fix them.</p>
+        </div>
+        <div class="verify-card">
+          <div class="mini-code" data-copy="openclaw gateway status">
+            <code>openclaw gateway status</code><button class="copy-btn" aria-label="Copy">⧉</button>
+          </div>
+          <p>Verifies the Gateway is running on port <code>18789</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TROUBLESHOOTING ============ -->
+    <section class="section" id="troubleshooting">
+      <div class="section-head">
+        <span class="section-kicker">Stuck?</span>
+        <h2>Troubleshooting</h2>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>“command not found: openclaw” after installing</summary>
+          <div class="faq-body">
+            <p>Your shell hasn't picked up the new PATH yet. Close and reopen your terminal, or reload your shell profile:</p>
+            <div class="mini-code" data-copy="source ~/.zshrc">
+              <code>source ~/.zshrc</code><button class="copy-btn" aria-label="Copy">⧉</button>
+            </div>
+            <p>On Windows PowerShell, open a brand-new terminal window. If it still fails, re-run the installer.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>My Node version is too old</summary>
+          <div class="faq-body">
+            <p>OpenClaw needs Node <code>22.22.3+</code>, <code>24.15+</code>, or <code>25.9+</code>. The easiest fix: just run the installer script — it provisions Node 26 automatically when Node is missing or unsupported.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>The Gateway isn't running / dashboard won't load</summary>
+          <div class="faq-body">
+            <p>Check status first, then restart it:</p>
+            <div class="mini-code" data-copy="openclaw gateway status">
+              <code>openclaw gateway status</code><button class="copy-btn" aria-label="Copy">⧉</button>
+            </div>
+            <div class="mini-code" data-copy="openclaw gateway restart">
+              <code>openclaw gateway restart</code><button class="copy-btn" aria-label="Copy">⧉</button>
+            </div>
+            <p>Still stuck? Run <code>openclaw doctor</code> — it diagnoses most config problems.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Onboarding can't find any AI model</summary>
+          <div class="faq-body">
+            <p>Onboarding auto-detects configured models, API-key environment variables, and local AI tools like Ollama or LM Studio. If nothing is found, choose a provider from the menu (Anthropic, OpenAI, Google, xAI, OpenRouter, or <strong>More…</strong>) and paste an API key — each option is tested with a real completion before it's saved.</p>
+            <p>You can re-run the wizard anytime; it verifies and repairs your existing setup without overwriting it:</p>
+            <div class="mini-code" data-copy="openclaw onboard">
+              <code>openclaw onboard</code><button class="copy-btn" aria-label="Copy">⧉</button>
+            </div>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Windows Hub download link 404s</summary>
+          <div class="faq-body">
+            <p>Windows Hub publishes independently from the CLI. If a direct link 404s, browse the <a href="https://github.com/openclaw/openclaw-windows-node/releases" target="_blank" rel="noopener">Windows Hub releases page</a> and grab the newest stable build.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I update or uninstall?</summary>
+          <div class="faq-body">
+            <p>See the official <a href="https://docs.openclaw.ai/install" target="_blank" rel="noopener">install guide</a> for updating, migrating, and uninstalling — plus Docker, Nix, and other deployment paths.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ DONE ============ -->
+    <section class="section done-section" id="done">
+      <div class="done-card" id="doneCard">
+        <div class="done-emoji">🦞</div>
+        <h2>You're all set!</h2>
+        <p>OpenClaw is installed and ready. Here's where to go next:</p>
+        <div class="done-links">
+          <a href="https://docs.openclaw.ai/start/getting-started" target="_blank" rel="noopener">📖 Getting started guide</a>
+          <a href="https://docs.openclaw.ai/channels" target="_blank" rel="noopener">💬 Connect channels (Telegram &amp; more)</a>
+          <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">⭐ Star on GitHub</a>
+        </div>
+        <button class="btn btn-ghost" id="resetProgress">Reset my progress</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Unofficial community setup guide for <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">OpenClaw</a>. Always check the <a href="https://docs.openclaw.ai" target="_blank" rel="noopener">official docs</a> for the latest instructions.</p>
+  </footer>
+
+  <div class="toast" id="toast">Copied to clipboard ✓</div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
