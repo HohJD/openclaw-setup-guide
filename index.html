@@ -22,10 +22,11 @@
         <span class="brand-name">OpenClaw<span class="brand-accent"> Setup</span></span>
       </a>
       <div class="nav-links">
-        <a href="#prereqs">Prerequisites</a>
-        <a href="#guide">Install Guide</a>
-        <a href="#verify">Verify</a>
-        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#guide">Install</a>
+        <a href="#apikeys">API Keys</a>
+        <a href="#channels">Channels</a>
+        <a href="#cheatsheet">Cheat Sheet</a>
+        <a href="#troubleshooting">Help</a>
         <a class="nav-github" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
@@ -407,6 +408,235 @@
           <p>Verifies the Gateway is running on port <code>18789</code>.</p>
         </div>
       </div>
+    </section>
+
+    <!-- ============ API KEYS ============ -->
+    <section class="section" id="apikeys">
+      <div class="section-head">
+        <span class="section-kicker">Power your assistant</span>
+        <h2>Get an API key</h2>
+        <p class="section-sub">Onboarding auto-detects keys and local models, but if you're starting fresh, pick a provider below to see exactly where to get one.</p>
+      </div>
+
+      <div class="provider-tabs" role="tablist" aria-label="AI provider">
+        <button class="provider-tab active" data-provider="anthropic">Anthropic</button>
+        <button class="provider-tab" data-provider="openai">OpenAI</button>
+        <button class="provider-tab" data-provider="google">Google</button>
+        <button class="provider-tab" data-provider="xai">xAI</button>
+        <button class="provider-tab" data-provider="openrouter">OpenRouter</button>
+        <button class="provider-tab" data-provider="local">🖥 Local (free)</button>
+      </div>
+
+      <div class="provider-panels">
+        <div class="provider-panel active" data-provider-panel="anthropic">
+          <ol class="mini-steps">
+            <li>Go to <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com → API Keys</a> and sign in (or create an account).</li>
+            <li>Click <strong>Create Key</strong>, name it (e.g. <code>openclaw</code>), and copy it — it's only shown once.</li>
+            <li>Run <code>openclaw onboard</code>, choose <strong>Anthropic</strong>, and paste the key. OpenClaw verifies it with a real completion before saving.</li>
+          </ol>
+          <div class="tip">💡 Claude models are a great default for OpenClaw's agentic tasks. New accounts usually need billing set up before keys work.</div>
+        </div>
+        <div class="provider-panel" data-provider-panel="openai">
+          <ol class="mini-steps">
+            <li>Go to <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a> and sign in.</li>
+            <li>Click <strong>Create new secret key</strong> and copy it — it's only shown once.</li>
+            <li>Run <code>openclaw onboard</code>, choose <strong>OpenAI</strong>, and paste the key. It's tested with a real completion before saving.</li>
+          </ol>
+          <div class="tip">💡 Make sure your account has billing/credits — a valid key with no credits will fail the verification step.</div>
+        </div>
+        <div class="provider-panel" data-provider-panel="google">
+          <ol class="mini-steps">
+            <li>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with your Google account.</li>
+            <li>Click <strong>Create API key</strong> and copy it.</li>
+            <li>Run <code>openclaw onboard</code>, choose <strong>Google</strong>, and paste the key.</li>
+          </ol>
+          <div class="tip">💡 Google AI Studio has a generous free tier — one of the cheapest ways to try OpenClaw with a cloud model.</div>
+        </div>
+        <div class="provider-panel" data-provider-panel="xai">
+          <ol class="mini-steps">
+            <li>Go to <a href="https://console.x.ai" target="_blank" rel="noopener">console.x.ai</a> and sign in.</li>
+            <li>Create an API key from the API Keys page and copy it.</li>
+            <li>Run <code>openclaw onboard</code>, choose <strong>xAI (Grok)</strong>, and paste the key.</li>
+          </ol>
+        </div>
+        <div class="provider-panel" data-provider-panel="openrouter">
+          <ol class="mini-steps">
+            <li>Go to <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> and sign in.</li>
+            <li>Click <strong>Create Key</strong> and copy it.</li>
+            <li>Run <code>openclaw onboard</code>, choose <strong>OpenRouter</strong>, and paste the key.</li>
+          </ol>
+          <div class="tip">💡 One OpenRouter key gives you access to hundreds of models from every major provider — handy for experimenting.</div>
+        </div>
+        <div class="provider-panel" data-provider-panel="local">
+          <ol class="mini-steps">
+            <li>Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> (macOS &amp; Windows) or <a href="https://lmstudio.ai" target="_blank" rel="noopener">LM Studio</a>.</li>
+            <li>Pull a tool-capable model, e.g.:
+              <div class="mini-code" data-copy="ollama pull qwen3">
+                <code>ollama pull qwen3</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+            </li>
+            <li>Run <code>openclaw onboard</code> — it auto-detects Ollama / LM Studio during its read-only scan. No API key, no cost, fully private.</li>
+          </ol>
+          <div class="tip">💡 Local models are free and private, but smaller ones may struggle with complex agent tasks. Onboarding never downloads a model on its own — you stay in control.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHANNELS ============ -->
+    <section class="section" id="channels">
+      <div class="section-head">
+        <span class="section-kicker">Chat anywhere</span>
+        <h2>Connect your channels</h2>
+        <p class="section-sub">OpenClaw talks to you on the chat apps you already use. Channels run simultaneously — set up as many as you like. Telegram is the fastest.</p>
+      </div>
+
+      <div class="channel-tabs" role="tablist" aria-label="Chat channel">
+        <button class="channel-tab active" data-channel="telegram">✈️ Telegram <span class="chan-badge">fastest</span></button>
+        <button class="channel-tab" data-channel="discord">🎮 Discord</button>
+        <button class="channel-tab" data-channel="whatsapp">💬 WhatsApp</button>
+      </div>
+
+      <div class="channel-panels">
+        <!-- Telegram -->
+        <div class="channel-panel active" data-channel-panel="telegram">
+          <ol class="mini-steps">
+            <li><strong>Create a bot.</strong> In Telegram, message <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> (check the handle is exactly <code>@BotFather</code>), send <code>/newbot</code>, follow the prompts, and save the token it gives you.</li>
+            <li><strong>Add the token to OpenClaw.</strong> Telegram ships bundled with core — no plugin install needed:
+              <div class="code-block" data-copy="openclaw config set channels.telegram.botToken &quot;123:abc&quot;">
+                <div class="code-lang">bash</div>
+                <pre><code><span class="c-cmd">openclaw</span> config set channels.telegram.botToken <span class="c-str">"123:abc"</span></code></pre>
+                <button class="copy-btn" aria-label="Copy command">⧉ Copy</button>
+              </div>
+            </li>
+            <li><strong>Restart the Gateway</strong> so the channel starts:
+              <div class="mini-code" data-copy="openclaw gateway restart">
+                <code>openclaw gateway restart</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+            </li>
+            <li><strong>Pair yourself.</strong> Message your bot in Telegram, then approve the pairing code (codes expire after 1 hour):
+              <div class="mini-code" data-copy="openclaw pairing list telegram">
+                <code>openclaw pairing list telegram</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+              <div class="mini-code" data-copy="openclaw pairing approve telegram <CODE>">
+                <code>openclaw pairing approve telegram &lt;CODE&gt;</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+            </li>
+          </ol>
+          <div class="tip">🔒 DMs default to pairing mode for safety — strangers who find your bot can't use it. See the <a href="https://docs.openclaw.ai/channels/telegram" target="_blank" rel="noopener">Telegram docs</a> for groups and multi-account setups.</div>
+        </div>
+
+        <!-- Discord -->
+        <div class="channel-panel" data-channel-panel="discord">
+          <ol class="mini-steps">
+            <li><strong>Create a Discord app.</strong> In the <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord Developer Portal</a>, click <strong>New Application</strong>, name it (e.g. "OpenClaw"), then open <strong>Bot</strong> in the sidebar.</li>
+            <li><strong>Enable intents.</strong> Under <em>Privileged Gateway Intents</em>, turn on <strong>Message Content Intent</strong> (required) and <strong>Server Members Intent</strong> (recommended).</li>
+            <li><strong>Copy the token.</strong> On the Bot page, click <strong>Reset Token</strong> and copy it (despite the name, this generates your first token).</li>
+            <li><strong>Invite the bot.</strong> In <strong>OAuth2 → URL Generator</strong>, enable scopes <code>bot</code> + <code>applications.commands</code>, and permissions: View Channels, Send Messages, Read Message History, Embed Links, Attach Files. Open the generated URL and add it to your server.</li>
+            <li><strong>Install the plugin &amp; add the channel:</strong>
+              <div class="mini-code" data-copy="openclaw plugins install @openclaw/discord">
+                <code>openclaw plugins install @openclaw/discord</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+              <div class="mini-code" data-copy="openclaw config set channels.discord.token &quot;YOUR_TOKEN&quot;">
+                <code>openclaw config set channels.discord.token "YOUR_TOKEN"</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+              <div class="mini-code" data-copy="openclaw gateway restart">
+                <code>openclaw gateway restart</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+            </li>
+            <li><strong>Pair yourself.</strong> DM the bot, then approve with <code>openclaw pairing approve discord &lt;CODE&gt;</code>.</li>
+          </ol>
+          <div class="tip">💡 Use a private server if you can. Full details, voice support, and troubleshooting: <a href="https://docs.openclaw.ai/channels/discord" target="_blank" rel="noopener">Discord docs</a>.</div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="channel-panel" data-channel-panel="whatsapp">
+          <ol class="mini-steps">
+            <li><strong>Install the plugin</strong> (or let <code>openclaw channels add</code> prompt you):
+              <div class="mini-code" data-copy="openclaw plugins install clawhub:@openclaw/whatsapp">
+                <code>openclaw plugins install clawhub:@openclaw/whatsapp</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+            </li>
+            <li><strong>Log in by QR code.</strong> Keep your phone nearby — login is QR-only:
+              <div class="mini-code" data-copy="openclaw channels login --channel whatsapp">
+                <code>openclaw channels login --channel whatsapp</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+              <p class="mini-note">On your phone: WhatsApp → Settings → Linked Devices → Link a Device → scan the QR in your terminal.</p>
+            </li>
+            <li><strong>Start the Gateway</strong> and message yourself or the linked number:
+              <div class="mini-code" data-copy="openclaw gateway restart">
+                <code>openclaw gateway restart</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+            </li>
+            <li><strong>Approve pairing</strong> for unknown senders:
+              <div class="mini-code" data-copy="openclaw pairing list whatsapp">
+                <code>openclaw pairing list whatsapp</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+              <div class="mini-code" data-copy="openclaw pairing approve whatsapp <CODE>">
+                <code>openclaw pairing approve whatsapp &lt;CODE&gt;</code><button class="copy-btn" aria-label="Copy">⧉</button>
+              </div>
+            </li>
+          </ol>
+          <div class="tip">⚠️ WhatsApp stores more state on disk than other channels and QR codes expire quickly — scan promptly. Full config reference: <a href="https://docs.openclaw.ai/channels/whatsapp" target="_blank" rel="noopener">WhatsApp docs</a>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHEAT SHEET ============ -->
+    <section class="section" id="cheatsheet">
+      <div class="section-head">
+        <span class="section-kicker">Daily driver</span>
+        <h2>Command cheat sheet</h2>
+        <p class="section-sub">The commands you'll actually use. Type to filter — press <kbd>/</kbd> anywhere to jump here.</p>
+      </div>
+
+      <div class="cheat-search-wrap">
+        <input type="search" id="cheatSearch" class="cheat-search" placeholder="Filter commands… (e.g. gateway, logs, update)" aria-label="Filter commands" />
+        <span class="cheat-count" id="cheatCount"></span>
+      </div>
+
+      <div class="cheat-grid" id="cheatGrid">
+        <div class="cheat-group" data-group="Setup &amp; onboarding">
+          <h3>Setup &amp; onboarding</h3>
+          <div class="cheat-item" data-copy="openclaw onboard --install-daemon"><code>openclaw onboard --install-daemon</code><span>Guided setup + auto-start daemon</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw configure"><code>openclaw configure</code><span>Re-open the config wizard anytime</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw doctor"><code>openclaw doctor</code><span>Diagnose &amp; fix config issues</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw dashboard"><code>openclaw dashboard</code><span>Open the Control UI in your browser</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+        </div>
+        <div class="cheat-group" data-group="Gateway &amp; logs">
+          <h3>Gateway &amp; logs</h3>
+          <div class="cheat-item" data-copy="openclaw gateway status"><code>openclaw gateway status</code><span>Is the Gateway running? (port 18789)</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw gateway restart"><code>openclaw gateway restart</code><span>Restart after config changes</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw logs --follow"><code>openclaw logs --follow</code><span>Stream live logs (great for debugging)</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw status"><code>openclaw status</code><span>Overall health at a glance</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+        </div>
+        <div class="cheat-group" data-group="Channels &amp; pairing">
+          <h3>Channels &amp; pairing</h3>
+          <div class="cheat-item" data-copy="openclaw channels add"><code>openclaw channels add</code><span>Add a chat channel interactively</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw pairing list telegram"><code>openclaw pairing list &lt;channel&gt;</code><span>See pending DM pairing requests</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw pairing approve telegram <CODE>"><code>openclaw pairing approve &lt;channel&gt; &lt;code&gt;</code><span>Approve a pairing request</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+        </div>
+        <div class="cheat-group" data-group="Models &amp; config">
+          <h3>Models &amp; config</h3>
+          <div class="cheat-item" data-copy="openclaw models"><code>openclaw models</code><span>List &amp; manage AI models</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw config get"><code>openclaw config get &lt;key&gt;</code><span>Read a config value by path</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw config set"><code>openclaw config set &lt;key&gt; &lt;value&gt;</code><span>Set a config value non-interactively</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw config validate"><code>openclaw config validate</code><span>Check your config file is valid</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+        </div>
+        <div class="cheat-group" data-group="Plugins &amp; skills">
+          <h3>Plugins &amp; skills</h3>
+          <div class="cheat-item" data-copy="openclaw plugins list"><code>openclaw plugins list</code><span>Show installed plugins</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw plugins install "><code>openclaw plugins install &lt;name&gt;</code><span>Install a channel or feature plugin</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw docs "><code>openclaw docs &lt;query&gt;</code><span>Search the live docs from your terminal</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+        </div>
+        <div class="cheat-group" data-group="Maintenance">
+          <h3>Maintenance</h3>
+          <div class="cheat-item" data-copy="openclaw update"><code>openclaw update</code><span>Update OpenClaw to the latest version</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw backup"><code>openclaw backup</code><span>Back up your config &amp; workspace</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw reset"><code>openclaw reset</code><span>Reset to a clean state (careful!)</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+          <div class="cheat-item" data-copy="openclaw uninstall"><code>openclaw uninstall</code><span>Remove OpenClaw from your system</span><button class="copy-btn" aria-label="Copy">⧉</button></div>
+        </div>
+      </div>
+      <p class="cheat-empty" id="cheatEmpty" hidden>No commands match — try a different word, or search the <a href="https://docs.openclaw.ai/cli" target="_blank" rel="noopener">full CLI reference</a>.</p>
     </section>
 
     <!-- ============ TROUBLESHOOTING ============ -->

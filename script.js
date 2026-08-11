@@ -246,7 +246,7 @@
   }
 
   /* ---------- scroll reveal ---------- */
-  const revealTargets = $$(".prereq-card, .verify-card, .faq-item, .step");
+  const revealTargets = $$(".prereq-card, .verify-card, .faq-item, .step, .cheat-group");
   revealTargets.forEach(el => el.classList.add("reveal"));
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -297,6 +297,64 @@
       if (t < 4000) requestAnimationFrame(frame);
       else ctx.clearRect(0, 0, canvas.width, canvas.height);
     })(start);
+  }
+
+  /* ---------- provider & channel tabs ---------- */
+  function wirePillTabs(tabSel, panelAttr) {
+    const pills = $$(tabSel);
+    pills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        const key = pill.dataset.provider || pill.dataset.channel;
+        pills.forEach(p => p.classList.toggle("active", p === pill));
+        $$(`[${panelAttr}]`).forEach(panel =>
+          panel.classList.toggle("active", panel.getAttribute(panelAttr) === key)
+        );
+      });
+    });
+  }
+  wirePillTabs(".provider-tab", "data-provider-panel");
+  wirePillTabs(".channel-tab", "data-channel-panel");
+
+  /* ---------- cheat sheet filter ---------- */
+  const cheatSearch = $("#cheatSearch");
+  const cheatGroups = $$(".cheat-group");
+  const cheatEmpty = $("#cheatEmpty");
+  const cheatCount = $("#cheatCount");
+  const totalItems = $$(".cheat-item").length;
+
+  function filterCheatSheet() {
+    const q = (cheatSearch.value || "").trim().toLowerCase();
+    let visible = 0;
+    cheatGroups.forEach(group => {
+      const groupName = (group.dataset.group || "").toLowerCase();
+      let groupVisible = 0;
+      $$(".cheat-item", group).forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const show = !q || text.includes(q) || groupName.includes(q);
+        item.classList.toggle("hidden", !show);
+        if (show) groupVisible++;
+      });
+      group.classList.toggle("hidden", groupVisible === 0);
+      visible += groupVisible;
+    });
+    cheatEmpty.hidden = visible > 0;
+    cheatCount.textContent = q ? `${visible}/${totalItems}` : "";
+  }
+
+  if (cheatSearch) {
+    cheatSearch.addEventListener("input", filterCheatSheet);
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+        e.preventDefault();
+        cheatSearch.scrollIntoView({ behavior: "smooth", block: "center" });
+        cheatSearch.focus({ preventScroll: true });
+      }
+      if (e.key === "Escape" && document.activeElement === cheatSearch) {
+        cheatSearch.value = "";
+        filterCheatSheet();
+        cheatSearch.blur();
+      }
+    });
   }
 
   /* ---------- init ---------- */
